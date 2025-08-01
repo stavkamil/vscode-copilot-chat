@@ -3,34 +3,6 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-/**
- * WHAT THIS FILE DOES:
- * ===================
- * This is the MASTER LIST of all features (contributions) that should be loaded
- * when the extension runs in a Node.js environment (desktop VS Code).
- * 
- * Think of this as the "plugin registry" or "feature manifest" for the extension.
- * 
- * HOW IT WORKS:
- * 1. Extension starts → extension.ts reads this file
- * 2. Each contribution in the array is instantiated by the InstantiationService
- * 3. Contributions initialize themselves in their constructors
- * 4. The extension now has all these features active!
- * 
- * CONTRIBUTION TYPES:
- * - Chat features (ConversationFeature, ChatQuotaContribution)
- * - UI enhancements (InlineChatHintFeature, StatusBar items)
- * - Commands (DebugCommandsContribution, SearchPanelCommands)
- * - Tools for AI (ToolsContribution)
- * - Background services (TelemetryContribution, AuthenticationContrib)
- * 
- * IMPORTANT ARCHITECTURE NOTE:
- * There are THREE contribution files:
- * 1. vscode/contributions.ts - Features that work in ANY environment
- * 2. vscode-node/contributions.ts (THIS FILE) - Features that need Node.js
- * 3. vscode-worker/contributions.ts - Features for web browser environment
- */
-
 import { AuthenticationContrib } from '../../authentication/vscode-node/authentication.contribution';
 import { BYOKContrib } from '../../byok/vscode-node/byokContribution';
 import { ChatQuotaContribution } from '../../chat/vscode-node/chatQuota.contribution';
@@ -71,7 +43,6 @@ import * as workspaceChunkSearchContribution from '../../workspaceChunkSearch/no
 import * as workspaceIndexingContribution from '../../workspaceChunkSearch/vscode-node/workspaceChunkSearch.contribution';
 import { WorkspaceRecorderFeature } from '../../workspaceRecorder/vscode-node/workspaceRecorderFeature';
 import vscodeContributions from '../vscode/contributions';
-import { HelloWorldContribution } from '../../learning/vscode-node/hello.contribution';
 
 // ###################################################################################################
 // ###                                                                                             ###
@@ -81,29 +52,9 @@ import { HelloWorldContribution } from '../../learning/vscode-node/hello.contrib
 // ###                                                                                             ###
 // ###################################################################################################
 
-/**
- * THE MAIN CONTRIBUTION ARRAY
- * 
- * This array lists ALL the features that will be loaded. Each entry is a "factory"
- * that knows how to create the contribution when needed.
- * 
- * HOW TO ADD A NEW CONTRIBUTION:
- * 1. Create your contribution class (implements IExtensionContribution)
- * 2. Import it at the top of this file
- * 3. Add it to this array using asContributionFactory(YourClass)
- * 
- * The asContributionFactory() wrapper tells the InstantiationService how to 
- * create your contribution with proper dependency injection.
- */
 export const vscodeNodeContributions: IExtensionContributionFactory[] = [
-	// First, include ALL contributions from the base vscode layer
-	// These are features that work in any environment (browser or desktop)
 	...vscodeContributions,
-	
-	// Then add Node.js-specific contributions below:
-	
-	asContributionFactory(HelloWorldContribution), // Our learning contribution - adds a command and status bar item
-	asContributionFactory(ConversationFeature), // Main chat UI and conversation handling
+	asContributionFactory(ConversationFeature),
 	workspaceChunkSearchContribution,
 	asContributionFactory(AuthenticationContrib),
 	chatBlockLanguageContribution,
